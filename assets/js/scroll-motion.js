@@ -134,7 +134,7 @@ function makeTracks() {
   ]) { const el=document.querySelector(selector); if(el) addTrack(el,[neutral,pose(x,y,angle,sz,opacity)],{mode:'hero'}); }
   all('.ring-bell').forEach((el,i)=>{
     const a=i%2?-1:1;
-    addTrack(el,[{rotate:'0deg'},{rotate:(20*a)+'deg',offset:.29},{rotate:(-17*a)+'deg',offset:.66},{rotate:(13*a)+'deg'}],{mode:'hero'});
+    addTrack(el,[{rotate:'0deg'},{rotate:(4*a)+'deg',offset:.29},{rotate:(-3*a)+'deg',offset:.66},{rotate:(2.5*a)+'deg'}],{mode:'hero'});
   });
   // Reveal text and cards on a timer once they enter the viewport.
   all('.god-details > *, .family-details > *').forEach((el,i)=>{

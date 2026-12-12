@@ -159,7 +159,7 @@
     bell.sound.play().catch(()=>{});
   }
   function tapBell(bell,direction) {
-    bell.tap=direction*18;bell.tapUntil=performance.now()+180;
+    bell.tap=direction*6;bell.tapUntil=performance.now()+140;
     ring(bell);scatterPetals(bell,2);
   }
   for(const bell of bells) {
@@ -181,7 +181,7 @@
       const rect=bell.button.parentElement.getBoundingClientRect();
       const dx=e.clientX-rect.left-rect.width*.5,dy=e.clientY-rect.top-rect.height*.55;
       const proximity=Math.max(0,1-Math.hypot(dx,dy)/57);
-      bell.hover=Math.sign(dx)*18*proximity;
+      bell.hover=Math.sign(dx)*4.5*proximity;
       if(proximity && !bell.near && navigator.userActivation?.hasBeenActive)ring(bell);
       bell.near=proximity>0;
     }
@@ -202,10 +202,10 @@
     const animated = !reducedMotion.matches;
     if(animated) elapsed+=dt;
     for (const bell of bells) {
-      const rest=12*Math.sin(elapsed*Math.PI*2/(3.5+bell.index*.24)+bell.index*1.7);
+      const rest=2.2*Math.sin(elapsed*Math.PI*2/(5.4+bell.index*.4)+bell.index*1.7);
       const target=rest+(now<bell.tapUntil?bell.tap:bell.hover);
-      bell.velocity+=((target-bell.angle)*40-bell.velocity*6)*dt/(bell.index===3?2:1.5);
-      bell.angle=within(bell.angle+bell.velocity*dt,-18,18);
+      bell.velocity+=((target-bell.angle)*26-bell.velocity*7)*dt/(bell.index===3?2:1.5);
+      bell.angle=within(bell.angle+bell.velocity*dt,-8,8);
       bell.button.style.transform='rotate('+(animated?bell.angle:0)+'deg)';
     }
     if(visible.has(sky)) {
